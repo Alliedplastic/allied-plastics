@@ -27,8 +27,8 @@ nav button:hover,nav button.active{color:#fff;border-bottom:3px solid var(--ac);
 .hero{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:55px 5%;text-align:center;}
 .hero h2{font-size:30px;max-width:800px;margin:0 auto 12px;}
 .hero p{max-width:700px;margin:0 auto 24px;color:#dbeafe;font-size:16px;}
-.sbox{max-width:520px;margin:0 auto;display:flex;background:#fff;border-radius:8px;padding:4px;}
-.sbox input{flex:1;border:none;padding:10px 12px;font-size:15px;outline:none;color:var(--td);}
+.sbox{max-width:520px;margin:0 auto 20px;display:flex;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--bd);}
+.sbox textarea{flex:1;border:none;padding:8px 12px;font-size:15px;outline:none;resize:none;height:38px;color:var(--td);}
 .sbox button{background:var(--ac);color:#fff;border:none;padding:0 18px;font-weight:600;border-radius:6px;cursor:pointer;}
 .sec{padding:45px 5%;}
 .stitle{text-align:center;margin-bottom:25px;}
@@ -55,7 +55,7 @@ nav button:hover,nav button.active{color:#fff;border-bottom:3px solid var(--ac);
 .iform{background:var(--bg);padding:22px;border-radius:10px;border:1px solid var(--bd);}
 .fg{margin-bottom:12px;}
 .fg label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;}
-.fg input,.fg textarea,.fg select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff;}
+.fg textarea,.fg select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff;}
 footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-align:center;margin-top:auto;}
 .fwa{position:fixed;bottom:18px;right:18px;background:var(--wa);color:#fff;padding:11px 16px;border-radius:50px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:99;}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:15px;}
@@ -72,15 +72,15 @@ footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-alig
   <div class="brand" onclick="openPage('home')"><h1>ALLIED PLASTICS | SHRREEJI SHARAN PHARMA PACK</h1><p>Silvassa Plants &amp; Mumbai Office</p></div>
   <div class="acts">
     <a href="tel:+918369890438" class="btn bp">Call Now</a>
-    <button onclick="openPage('contact')" class="btn bo">Get Price List</button>
+    <button type="button" onclick="openPage('contact')" class="btn bo">Get Price List</button>
     <a href="https://wa.me" target="_blank" class="btn bw">WhatsApp</a>
   </div>
 </header>
 <nav>
-  <button id="nav-home" class="active" onclick="openPage('home')">Home</button>
-  <button id="nav-products" onclick="openPage('products')">Products &amp; Specs</button>
-  <button id="nav-about" onclick="openPage('about')">Company Profile</button>
-  <button id="nav-contact" onclick="openPage('contact')">Contact Us</button>
+  <button type="button" id="nav-home" class="active" onclick="openPage('home')">Home</button>
+  <button type="button" id="nav-products" onclick="openPage('products')">Products &amp; Specs</button>
+  <button type="button" id="nav-about" onclick="openPage('about')">Company Profile</button>
+  <button type="button" id="nav-contact" onclick="openPage('contact')">Contact Us</button>
 </nav>
 
 <div class="page active" id="page-home">
@@ -88,8 +88,8 @@ footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-alig
     <h2>Precision Pharma &amp; Industrial Plastic Packaging</h2>
     <p>Manufacturer of Dropper Bottles, Dry Syrup Bottles, Dosing Syringes, CRC Caps, and Jars across 3 molding units.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <button onclick="openPage('products')" class="btn" style="background:var(--ac);color:#fff;font-size:16px;padding:12px 24px;">View Product Catalog</button>
-      <button onclick="openPage('contact')" class="btn" style="background:#fff;color:var(--pd);font-size:16px;padding:12px 24px;">Request Bulk Quote</button>
+      <button type="button" onclick="openPage('products')" class="btn" style="background:var(--ac);color:#fff;font-size:16px;padding:12px 24px;">View Product Catalog</button>
+      <button type="button" onclick="openPage('contact')" class="btn" style="background:#fff;color:var(--pd);font-size:16px;padding:12px 24px;">Request Bulk Quote</button>
     </div>
   </div>
   <div class="sec">
@@ -105,16 +105,16 @@ footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-alig
 <div class="page" id="page-products">
   <div class="sec">
     <div class="stitle"><h3>Product Catalog &amp; Specifications</h3><p>Click Full Specs for dimensions or Get Quote for WhatsApp pricing.</p></div>
-    <div class="sbox" style="border:1px solid var(--bd);margin-bottom:20px;">
-      <input id="sq" onkeyup="flt()" placeholder="Search size or product (e.g., 5ml Dropper, 28mm, Syringe)..." />
-      <button onclick="flt()">Search</button>
+    <div class="sbox">
+      <textarea id="sq" onkeyup="flt()" placeholder="Search size or product (e.g., 5ml Dropper, 28mm, Syringe)..."></textarea>
+      <button type="button" onclick="flt()">Search</button>
     </div>
     <div class="tabs">
-      <button class="tbtn act" onclick="sg('All',this)">All</button>
-      <button class="tbtn" onclick="sg('Pharma',this)">Pharma</button>
-      <button class="tbtn" onclick="sg('Closures',this)">Closures</button>
-      <button class="tbtn" onclick="sg('Jars',this)">Jars</button>
-      <button class="tbtn" onclick="sg('Industrial',this)">Cosmetic &amp; Agro</button>
+      <button type="button" class="tbtn act" onclick="sg('All',this)">All</button>
+      <button type="button" class="tbtn" onclick="sg('Pharma',this)">Pharma</button>
+      <button type="button" class="tbtn" onclick="sg('Closures',this)">Closures</button>
+      <button type="button" class="tbtn" onclick="sg('Jars',this)">Jars</button>
+      <button type="button" class="tbtn" onclick="sg('Industrial',this)">Cosmetic &amp; Agro</button>
     </div>
     <div class="grid" id="pg"></div>
   </div>
@@ -139,6 +139,3 @@ footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-alig
       <div class="cinfo">
         <div><h4>Marketing Contact</h4><p><strong>Mitesh Vast</strong> | +91 83698 90438<br/>pankti_allied@yahoo.com</p></div>
         <div><h4>Factory (Silvassa)</h4><p>Plot 53, Govt. Industrial Estate, Phase-II, Survey 208, Piparia, Silvassa - 396230</p></div>
-        <div><h4>Head Office (Mumbai)</h4><p>Shreeji Sharan, 2nd Floor, Opp. Bata Showroom, Kastur Park, Borivali West, Mumbai - 400092</p></div>
-      </div>
-      <form class="iform" onsubmit="swa(event)">
