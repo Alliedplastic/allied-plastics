@@ -136,22 +136,12 @@ footer{background:#111827;color:#d1d5db;padding:30px 5% 18px;font-size:14px;text
 <a href="https://wa.me" target="_blank" class="fwa">WhatsApp Us</a>
 <script>
 const data=[
-{n:"Dropper Bottles",g:"Pharma",r:"LDPE",s:"5ml–100ml | Nozzle & Cap",img:"https://tistatic.com"},
-{n:"Dry Syrup Bottles",g:"Pharma",r:"HDPE",s:"10ml–100ml | 18–28mm Neck",img:"https://tistatic.com"},
+{n:"Dropper Bottles",g:"Pharma",r:"LDPE",s:"5ml–100ml | Nozzle & Cap",img:"Dropper Bottle Group Photo.jpeg"},
+{n:"Dry Syrup Bottles",g:"Pharma",r:"HDPE",s:"10ml–100ml | 18–28mm Neck",img:"Dry Syrup Group Photo.jpeg"},
 {n:"Oral Dosing Syringes",g:"Pharma",r:"PP/LDPE",s:"1ml–10ml | Calibrated Plunger",img:"https://tistatic.com"},
-{n:"Dropper Assemblies",g:"Closures",r:"Glass/Rubber",s:"25x62, 25x75, 25x108mm | CRC",img:"https://tistatic.com"},
-{n:"Gel & Tablet Applicators",g:"Pharma",r:"HDPE/LDPE",s:"Tube & Effervescent Fitment",img:"https://tistatic.com"},
-{n:"Adhesive & Cream Jars",g:"Jars",r:"HDPE/PP",s:"20gm–1000gm | Wide & CRC",img:"https://tistatic.com"},
-{n:"Personal & Agro Bottles",g:"Industrial",r:"HDPE",s:"25ml–1000ml | Flip, Screw & Handle",img:"https://tistatic.com"}
+{n:"Dropper Assemblies",g:"Closures",r:"Glass/Rubber",s:"25x62, 25x75, 25x108mm | CRC",img:"Nasal Spray Group Photo.jpeg"},
+{n:"Gel & Tablet Applicators",g:"Pharma",r:"HDPE/LDPE",s:"Tube & Effervescent Fitment",img:"Tablet Conatiner Group Photo.jpeg"},
+{n:"Adhesive & Cream Jars",g:"Jars",r:"HDPE/PP",s:"20gm–1000gm | Wide & CRC",img:"Adhesive Big.jpg"},
+{n:"Personal & Agro Bottles",g:"Industrial",r:"HDPE",s:"25ml–1000ml | Flip, Screw & Handle",img:"Shampoo Bottle Group Photo.jpeg"}
 ];
 let ag="All";const pg=document.getElementById("pg"),fc=document.getElementById("fcat");
-data.forEach(d=>{let o=document.createElement("option");o.value=d.n;o.textContent=d.n;fc.appendChild(o);});
-function rnd(l){pg.innerHTML=l.map((d,i)=>`<div class="card"><div class="cimg"><span class="cbadge">${d.g} (${d.r})</span><img src="${d.img}" alt="${d.n}"></div><div class="cbody"><h4>${d.n}</h4><p>${d.s}</p></div><div class="cfoot"><button class="btn bo" onclick="osp(${data.indexOf(d)})">Full Specs</button><a href="https://wa.me{encodeURIComponent('Quote for '+d.n)}" target="_blank" class="btn bp">Get Quote</a></div></div>`).join("");}
-function sg(g,b){ag=g;document.querySelectorAll(".tbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");flt();}
-function flt(){let q=document.getElementById("sq").value.toLowerCase();rnd(data.filter(d=>(ag==="All"||d.g===ag)&&(d.n.toLowerCase().includes(q)||d.s.toLowerCase().includes(q))));}
-function osp(i){let d=data[i];document.getElementById("mt").textContent=d.n;document.getElementById("mb").innerHTML=`<table><tr><td><strong>Resin</strong></td><td>${d.r}</td></tr><tr><td><strong>Sizes</strong></td><td>${d.s}</td></tr><tr><td><strong>QC</strong></td><td>Batch COA & Leak Tested</td></tr></table><a href="https://wa.me{encodeURIComponent('Specs & Quote for '+d.n)}" target="_blank" class="btn bw" style="width:100%;text-align:center">Ask on WhatsApp</a>`;document.getElementById("sm").style.display="flex";}
-function swa(e){e.preventDefault();let t=`Inquiry:%0AName:${document.getElementById("fn").value}%0ACompany:${document.getElementById("fc").value}%0APhone:${document.getElementById("fp").value}%0AItem:${fc.value}%0ADetails:${document.getElementById("fm").value}`;window.open("https://wa.me"+t,"_blank");}
-rnd(data);
-</script>
-</body>
-</html>
