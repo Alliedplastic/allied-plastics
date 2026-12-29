@@ -7,11 +7,11 @@
 <style>
 :root{--p:#0f4c81;--pd:#093256;--ac:#e67e22;--wa:#25d366;--bg:#f4f7fa;--td:#1f2937;--tm:#6b7280;--bd:#e5e7eb;}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
-html{scroll-behavior:smooth;}
-body{color:var(--td);background:#fff;line-height:1.5;}
+body{color:var(--td);background:#fff;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
 a{text-decoration:none;color:inherit;}
 .top{background:var(--pd);color:#fff;font-size:13px;padding:8px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
 header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:99;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.brand{cursor:pointer;}
 .brand h1{font-size:24px;color:var(--p);}
 .brand p{font-size:12px;color:var(--tm);}
 .acts{display:flex;gap:8px;flex-wrap:wrap;}
@@ -19,13 +19,16 @@ header{background:#fff;padding:14px 5%;display:flex;justify-content:space-betwee
 .bp{background:var(--p);color:#fff;}
 .bw{background:var(--wa);color:#fff;}
 .bo{background:#fff;color:var(--p);border:1px solid var(--p);}
-nav{background:var(--p);color:#fff;padding:0 5%;display:flex;gap:22px;overflow-x:auto;}
-nav a{padding:11px 0;font-weight:500;font-size:14px;white-space:nowrap;}
-.hero{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:42px 5%;text-align:center;}
-.hero h2{font-size:28px;max-width:800px;margin:0 auto 10px;}
-.hero p{max-width:700px;margin:0 auto 20px;color:#dbeafe;font-size:15px;}
+nav{background:var(--p);color:#fff;padding:0 5%;display:flex;gap:8px;overflow-x:auto;}
+nav button{background:none;border:none;color:#dbeafe;padding:12px 16px;font-weight:600;font-size:14px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;}
+nav button:hover,nav button.active{color:#fff;border-bottom:3px solid var(--ac);background:rgba(255,255,255,0.08);}
+.page{display:none;flex:1;}
+.page.active{display:block;}
+.hero{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:55px 5%;text-align:center;}
+.hero h2{font-size:30px;max-width:800px;margin:0 auto 12px;}
+.hero p{max-width:700px;margin:0 auto 24px;color:#dbeafe;font-size:16px;}
 .sbox{max-width:520px;margin:0 auto;display:flex;background:#fff;border-radius:8px;padding:4px;}
-.sbox textarea{flex:1;border:none;padding:10px;font-size:15px;outline:none;resize:none;height:40px;color:var(--td);}
+.sbox input{flex:1;border:none;padding:10px 12px;font-size:15px;outline:none;color:var(--td);}
 .sbox button{background:var(--ac);color:#fff;border:none;padding:0 18px;font-weight:600;border-radius:6px;cursor:pointer;}
 .sec{padding:45px 5%;}
 .stitle{text-align:center;margin-bottom:25px;}
@@ -36,25 +39,24 @@ nav a{padding:11px 0;font-weight:500;font-size:14px;white-space:nowrap;}
 .tbtn.act,.tbtn:hover{background:var(--p);color:#fff;}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px;}
 .card{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,0.04);}
-.cimg{height:185px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--bd);position:relative;}
-.cimg img{max-height:160px;max-width:100%;object-fit:contain;}
+.cimg{height:195px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--bd);position:relative;}
+.cimg img{max-height:170px;max-width:100%;object-fit:contain;}
 .cbadge{position:absolute;top:8px;left:8px;background:#e0f2fe;color:var(--p);font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;}
 .cbody{padding:14px 16px;}
 .cbody h4{font-size:17px;margin-bottom:6px;color:var(--pd);}
 .cbody p{font-size:13px;color:var(--tm);margin-bottom:6px;}
 .cfoot{padding:10px 16px;background:var(--bg);border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:8px;}
-.alt{background:var(--bg);}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
-.fbox{background:#fff;padding:20px;border-radius:8px;border-left:4px solid var(--p);}
+.fbox{background:var(--bg);padding:22px;border-radius:8px;border-left:4px solid var(--p);}
 .fbox h4{color:var(--pd);margin-bottom:6px;}
 .cwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px;}
-.cinfo div{margin-bottom:16px;}
+.cinfo div{margin-bottom:18px;background:var(--bg);padding:16px;border-radius:8px;}
 .cinfo h4{color:var(--p);margin-bottom:4px;}
 .iform{background:var(--bg);padding:22px;border-radius:10px;border:1px solid var(--bd);}
 .fg{margin-bottom:12px;}
 .fg label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;}
-.fg textarea,.fg select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff;}
-footer{background:#111827;color:#d1d5db;padding:30px 5% 18px;font-size:14px;text-align:center;}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff;}
+footer{background:#111827;color:#d1d5db;padding:24px 5%;font-size:14px;text-align:center;margin-top:auto;}
 .fwa{position:fixed;bottom:18px;right:18px;background:var(--wa);color:#fff;padding:11px 16px;border-radius:50px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.25);z-index:99;}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:15px;}
 .mbox{background:#fff;max-width:480px;width:100%;border-radius:10px;overflow:hidden;}
@@ -67,80 +69,79 @@ footer{background:#111827;color:#d1d5db;padding:30px 5% 18px;font-size:14px;text
 <body>
 <div class="top"><span><strong>GST:</strong> 26AAIFA4027B1Z1</span><span>Call / WhatsApp: +91 83698 90438 | pankti_allied@yahoo.com</span></div>
 <header>
-  <div class="brand"><h1>ALLIED PLASTICS</h1><p>Silvassa Plants &amp; Mumbai Office</p></div>
+  <div class="brand" onclick="openPage('home')"><h1>ALLIED PLASTICS</h1><p>Silvassa Plants &amp; Mumbai Office</p></div>
   <div class="acts">
     <a href="tel:+918369890438" class="btn bp">Call Now</a>
-    <a href="#contact" class="btn bo">Get Price List</a>
+    <button onclick="openPage('contact')" class="btn bo">Get Price List</button>
     <a href="https://wa.me" target="_blank" class="btn bw">WhatsApp</a>
   </div>
 </header>
 <nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products &amp; Specs</a>
-  <a href="#about">Company Profile</a>
-  <a href="#contact">Contact Us</a>
+  <button id="nav-home" class="active" onclick="openPage('home')">Home</button>
+  <button id="nav-products" onclick="openPage('products')">Products &amp; Specs</button>
+  <button id="nav-about" onclick="openPage('about')">Company Profile</button>
+  <button id="nav-contact" onclick="openPage('contact')">Contact Us</button>
 </nav>
-<div class="hero" id="home">
-  <h2>Precision Pharma &amp; Industrial Plastic Packaging</h2>
-  <p>Manufacturer of Dropper Bottles, Dry Syrup Bottles, Dosing Syringes, CRC Caps, and Jars across 3 molding units.</p>
-  <div class="sbox">
-    <textarea id="sq" onkeyup="flt()" placeholder="Search size or product (e.g., 5ml Dropper, 28mm, Syringe)..."></textarea>
-    <button onclick="flt()">Search</button>
-  </div>
-</div>
-<div class="sec" id="products">
-  <div class="stitle"><h3>Product Catalog &amp; Specifications</h3><p>Click Full Specs for dimensions or Get Quote for WhatsApp pricing.</p></div>
-  <div class="tabs">
-    <button class="tbtn act" onclick="sg('All',this)">All</button>
-    <button class="tbtn" onclick="sg('Pharma',this)">Pharma</button>
-    <button class="tbtn" onclick="sg('Closures',this)">Closures</button>
-    <button class="tbtn" onclick="sg('Jars',this)">Jars</button>
-    <button class="tbtn" onclick="sg('Industrial',this)">Cosmetic &amp; Agro</button>
-  </div>
-  <div class="grid" id="pg"></div>
-</div>
-<div class="modal" id="sm" onclick="if(event.target.id==='sm')this.style.display='none'">
-  <div class="mbox">
-    <div class="mhead"><strong id="mt">Specs</strong><span style="cursor:pointer" onclick="document.getElementById('sm').style.display='none'">X</span></div>
-    <div class="mbody" id="mb"></div>
-  </div>
-</div>
-<div class="sec alt" id="about">
-  <div class="stitle"><h3>Company Profile &amp; Quality</h3><p>Over decades of excellence in virgin-grade polymer molding.</p></div>
-  <div class="fgrid">
-    <div class="fbox"><h4>3 Production Units</h4><p>Automated injection, blow, and IBM molding machines for leak-proof accuracy.</p></div>
-    <div class="fbox"><h4>Batch COA &amp; QC</h4><p>Strict dimensional checks, vacuum leak testing, and batch COA reports.</p></div>
-    <div class="fbox"><h4>Modern Warehousing</h4><p>Hygienic Silvassa storage ensuring fast pan-India dispatch.</p></div>
-  </div>
-</div>
-<div class="sec" id="contact">
-  <div class="stitle"><h3>Contact &amp; Bulk Inquiry</h3><p>Connect with our marketing team for samples and rates.</p></div>
-  <div class="cwrap">
-    <div class="cinfo">
-      <div><h4>Marketing Contact</h4><p><strong>Mitesh Vast</strong> | +91 83698 90438<br/>pankti_allied@yahoo.com</p></div>
-      <div><h4>Factory (Silvassa)</h4><p>Plot 53, Govt. Industrial Estate, Phase-II, Survey 208, Piparia, Silvassa - 396230</p></div>
-      <div><h4>Head Office (Mumbai)</h4><p>Shreeji Sharan, 2nd Floor, Opp. Bata Showroom, Kastur Park, Borivali West, Mumbai - 400092</p></div>
+
+<!-- PAGE 1: HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h2>Precision Pharma &amp; Industrial Plastic Packaging</h2>
+    <p>Manufacturer of Dropper Bottles, Dry Syrup Bottles, Dosing Syringes, CRC Caps, and Jars across 3 molding units.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button onclick="openPage('products')" class="btn" style="background:var(--ac);color:#fff;font-size:16px;padding:12px 24px;">View Product Catalog</button>
+      <button onclick="openPage('contact')" class="btn" style="background:#fff;color:var(--pd);font-size:16px;padding:12px 24px;">Request Bulk Quote</button>
     </div>
-    <form class="iform" onsubmit="swa(event)">
-      <div class="fg"><label>Your Name *</label><textarea id="fn" rows="1" required></textarea></div>
-      <div class="fg"><label>Company Name *</label><textarea id="fc" rows="1" required></textarea></div>
-      <div class="fg"><label>Mobile Number *</label><textarea id="fp" rows="1" required></textarea></div>
-      <div class="fg"><label>Product Category</label><select id="fcat"></select></div>
-      <div class="fg"><label>Size &amp; Quantity *</label><textarea id="fm" rows="2" required></textarea></div>
-      <button type="submit" class="btn bw" style="width:100%">Send on WhatsApp</button>
-    </form>
+  </div>
+  <div class="sec">
+    <div class="stitle"><h3>Why Choose Allied Plastics?</h3><p>Trusted pharmaceutical and industrial packaging partner in Silvassa &amp; Mumbai.</p></div>
+    <div class="fgrid">
+      <div class="fbox"><h4>Pharma-Grade Polymers</h4><p>100% virgin LDPE, HDPE, and PP materials compliant with strict pharmaceutical standards.</p></div>
+      <div class="fbox"><h4>3 Modern Molding Units</h4><p>High-precision injection, blow, and IBM molding facilities in Silvassa.</p></div>
+      <div class="fbox"><h4>Pan-India Dispatch</h4><p>Hygienic warehousing and ready stock for fast bulk delivery across India.</p></div>
+    </div>
   </div>
 </div>
-<footer><p><strong>ALLIED PLASTICS</strong> | GST: 26AAIFA4027B1Z1 | Silvassa &amp; Mumbai</p></footer>
-<a href="https://wa.me" target="_blank" class="fwa">WhatsApp Us</a>
-<script>
-const data=[
-{n:"Dropper Bottles",g:"Pharma",r:"LDPE",s:"5ml–100ml | Nozzle & Cap",img:"Dropper Bottle Group Photo.jpeg"},
-{n:"Dry Syrup Bottles",g:"Pharma",r:"HDPE",s:"10ml–100ml | 18–28mm Neck",img:"Dry Syrup Group Photo.jpeg"},
-{n:"Oral Dosing Syringes",g:"Pharma",r:"PP/LDPE",s:"1ml–10ml | Calibrated Plunger",img:"https://tistatic.com"},
-{n:"Dropper Assemblies",g:"Closures",r:"Glass/Rubber",s:"25x62, 25x75, 25x108mm | CRC",img:"Nasal Spray Group Photo.jpeg"},
-{n:"Gel & Tablet Applicators",g:"Pharma",r:"HDPE/LDPE",s:"Tube & Effervescent Fitment",img:"Tablet Conatiner Group Photo.jpeg"},
-{n:"Adhesive & Cream Jars",g:"Jars",r:"HDPE/PP",s:"20gm–1000gm | Wide & CRC",img:"Adhesive Big.jpg"},
-{n:"Personal & Agro Bottles",g:"Industrial",r:"HDPE",s:"25ml–1000ml | Flip, Screw & Handle",img:"Shampoo Bottle Group Photo.jpeg"}
-];
-let ag="All";const pg=document.getElementById("pg"),fc=document.getElementById("fcat");
+
+<!-- PAGE 2: PRODUCTS -->
+<div class="page" id="page-products">
+  <div class="sec">
+    <div class="stitle"><h3>Product Catalog &amp; Specifications</h3><p>Click Full Specs for dimensions or Get Quote for WhatsApp pricing.</p></div>
+    <div class="sbox" style="border:1px solid var(--bd);margin-bottom:20px;">
+      <input id="sq" onkeyup="flt()" placeholder="Search size or product (e.g., 5ml Dropper, 28mm, Syringe)..." />
+      <button onclick="flt()">Search</button>
+    </div>
+    <div class="tabs">
+      <button class="tbtn act" onclick="sg('All',this)">All</button>
+      <button class="tbtn" onclick="sg('Pharma',this)">Pharma</button>
+      <button class="tbtn" onclick="sg('Closures',this)">Closures</button>
+      <button class="tbtn" onclick="sg('Jars',this)">Jars</button>
+      <button class="tbtn" onclick="sg('Industrial',this)">Cosmetic &amp; Agro</button>
+    </div>
+    <div class="grid" id="pg"></div>
+  </div>
+</div>
+
+<!-- PAGE 3: COMPANY PROFILE -->
+<div class="page" id="page-about">
+  <div class="sec">
+    <div class="stitle"><h3>Company Profile &amp; Quality</h3><p>Over decades of excellence in virgin-grade polymer molding.</p></div>
+    <div class="fgrid">
+      <div class="fbox"><h4>3 Production Units</h4><p>Automated injection, blow, and IBM molding machines for leak-proof accuracy.</p></div>
+      <div class="fbox"><h4>Batch COA &amp; QC</h4><p>Strict dimensional checks, vacuum leak testing, and batch COA reports.</p></div>
+      <div class="fbox"><h4>Modern Warehousing</h4><p>Hygienic Silvassa storage ensuring fast pan-India dispatch.</p></div>
+      <div class="fbox"><h4>Custom Tooling &amp; Colors</h4><p>Custom neck sizes, child-resistant closures (CRC), and color matching on bulk orders.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: CONTACT US -->
+<div class="page" id="page-contact">
+  <div class="sec">
+    <div class="stitle"><h3>Contact &amp; Bulk Inquiry</h3><p>Connect with our marketing team for samples and rates.</p></div>
+    <div class="cwrap">
+      <div class="cinfo">
+        <div><h4>Marketing Contact</h4><p><strong>Mitesh Vast</strong> | +91 83698 90438<br/>pankti_allied@yahoo.com</p></div>
+        <div><h4>Factory (Silvassa)</h4><p>Plot 53, Govt. Industrial Estate, Phase-II, Survey 208, Piparia, Silvassa - 396230</p></div>
+        <div><h4>Head Office (Mumbai)</h4><p>Shreeji Sharan, 2nd Floor, Opp. Bata Showroom, Kastur Park, Borivali West, Mumbai - 400092</p></div>
+      </div>
